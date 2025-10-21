@@ -7,7 +7,5 @@ services:
     container_name: nexus-app
     ports:
       - "5000:5000"
-    volumes:
-      - ./server:/usr/src/app 
     environment:
       - FLASK_ENV=development
