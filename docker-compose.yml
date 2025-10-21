@@ -9,7 +9,9 @@ services:
       - "5000:5000"
     environment:
       - FLASK_ENV=development
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/tasktracker
   db:
       image: postgres:13
       environment:
         - POSTGRES_DB=tasktracker
+        - POSTGRES_PASSWORD=password
