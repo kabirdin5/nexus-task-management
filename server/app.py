@@ -17,7 +17,7 @@ class Task(db.Model):
         return f'<Task {self.title}>'
 
 @app.route('/tasks')
-def list_tasks():
+def list():
     with app.app_context():
         db.create_all() 
 
@@ -37,7 +37,7 @@ def list_tasks():
 
 
 @app.route('/tasks', methods=['POST'])
-def create_task():
+def create():
     data = request.get_json()
     
     new_task = Task(
@@ -53,7 +53,7 @@ def create_task():
 
 
 @app.route('/tasks/<int:task_id>', methods=['DELETE'])
-def delete_task(task_id):
+def delete(task_id):
     task = Task.query.get(task_id)
     if not task:
         return {'error': 'Task not found'}, 404
