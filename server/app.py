@@ -15,15 +15,10 @@ class Task(db.Model):
     status = db.Column(db.String(20), default='todo')
     created_at = db.Column(db.DateTime, default=db.func.now())
 
-    def __repr__(self):
-        return f'<Task {self.title}>'
-
 
 @app.route('/tasks')
-def list():
-    with app.app_context():
-        db.create_all() 
-
+def list(): 
+    db.create_all() 
     tasks = Task.query.all()
     task_list = []
     try:
@@ -46,13 +41,13 @@ def create():
     new_task = Task(
         title=data['title'],
         description=data.get('description', ''),
-        status=data.get('status', 'todo')
+        status=data.get('status', 'To Do')
     )
     
     db.session.add(new_task)
     db.session.commit()
     
-    return {'message': 'Task created', 'id': new_task.id}
+    return {'message': 'Task created', 'task': {'id': new_task.id, 'title': new_task.title}}
 
 
 @app.route('/tasks/<int:task_id>', methods=['PUT'])
@@ -70,9 +65,7 @@ def update(task_id):
 
 @app.route('/tasks/<int:task_id>', methods=['DELETE'])
 def delete(task_id):
-    task = Task.query.get(task_id)
-    if not task:
-        return {'error': 'Task not found'}, 404
+    task = Task.query.get_or_404(task_id)
     
     db.session.delete(task)
     db.session.commit()
@@ -90,7 +83,7 @@ def check():
         db.engine.connect()
         return "Database Functional"
     except:
-        return "Database Failed"
+        return "Database Failed", 404
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)
