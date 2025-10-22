@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, request
 from flask_sqlalchemy import SQLAlchemy
 import os
 
@@ -15,9 +15,41 @@ class Task(db.Model):
 
     def __repr__(self):
         return f'<Task {self.title}>'
-    
+
+@app.route('/tasks')
+def list_tasks():
     with app.app_context():
-        db.create_all()
+        db.create_all() 
+
+    tasks = Task.query.all()
+    task_list = []
+    try:
+        for task in tasks:
+            task_list.append({
+                'id': task.id,
+                'title': task.title,
+                'description': task.description,
+                'status': task.status
+            })
+        return {'tasks': task_list}
+    except:
+        return 'tasks: none'
+
+
+@app.route('/tasks', methods=['POST'])
+def create_task():
+    data = request.get_json()
+    
+    new_task = Task(
+        title=data['title'],
+        description=data.get('description', ''),
+        status=data.get('status', 'todo')
+    )
+    
+    db.session.add(new_task)
+    db.session.commit()
+    
+    return {'message': 'Task created', 'id': new_task.id}
 
 
 @app.route('/')
