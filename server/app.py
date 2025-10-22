@@ -33,7 +33,7 @@ def list_tasks():
             })
         return {'tasks': task_list}
     except:
-        return 'tasks: none'
+        return {'tasks': 'none'}
 
 
 @app.route('/tasks', methods=['POST'])
@@ -50,6 +50,18 @@ def create_task():
     db.session.commit()
     
     return {'message': 'Task created', 'id': new_task.id}
+
+
+@app.route('/tasks/<int:task_id>', methods=['DELETE'])
+def delete_task(task_id):
+    task = Task.query.get(task_id)
+    if not task:
+        return {'error': 'Task not found'}, 404
+    
+    db.session.delete(task)
+    db.session.commit()
+    
+    return {'message': 'Task deleted'}
 
 
 @app.route('/')
