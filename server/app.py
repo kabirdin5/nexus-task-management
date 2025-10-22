@@ -1,10 +1,12 @@
-from flask import Flask, request
+from flask import Flask, request, jsonify
 from flask_sqlalchemy import SQLAlchemy
 import os
+
 
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL')
 db = SQLAlchemy(app)
+
 
 class Task(db.Model):
     id = db.Column(db.Integer, primary_key=True)
@@ -15,6 +17,7 @@ class Task(db.Model):
 
     def __repr__(self):
         return f'<Task {self.title}>'
+
 
 @app.route('/tasks')
 def list():
@@ -50,6 +53,19 @@ def create():
     db.session.commit()
     
     return {'message': 'Task created', 'id': new_task.id}
+
+
+@app.route('/tasks/<int:task_id>', methods=['PUT'])
+def update(task_id):
+    task = Task.query.get_or_404(task_id)
+    data = request.get_json()
+    
+    task.title = data.get('title', task.title)
+    task.description = data.get('description', task.description)
+    task.status = data.get('status', task.status)
+
+    db.session.commit()
+    return jsonify({'message': 'Task updated', 'id': task.id})
 
 
 @app.route('/tasks/<int:task_id>', methods=['DELETE'])
