@@ -81,6 +81,7 @@ def delete(task_id):
 def home():
     return render_template('index.html')
 
+
 @app.route('/check')
 def check():
     try:
@@ -88,6 +89,7 @@ def check():
         return "Database Functional"
     except Exception:
         return "Database Failed", 404
+
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)
