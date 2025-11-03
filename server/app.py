@@ -73,10 +73,8 @@ def update(task_id):
 @app.route('/tasks/<int:task_id>', methods=['DELETE'])
 def delete(task_id):
     task = Task.query.get_or_404(task_id)
-    
     db.session.delete(task)
     db.session.commit()
-    
     return {'message': 'Task deleted'}
 
 
@@ -96,4 +94,3 @@ def check():
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)
-    
