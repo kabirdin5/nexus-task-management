@@ -4,7 +4,7 @@ import os
 
 
 app = Flask(
-    __name__, 
+    __name__,
     template_folder=os.getenv('TEMPLATE_PATH', '/app/frontend/templates')
 )
 
@@ -21,8 +21,8 @@ class Task(db.Model):
 
 
 @app.route('/tasks')
-def list(): 
-    db.create_all() 
+def list():
+    db.create_all()
     tasks = Task.query.all()
     task_list = []
     try:
@@ -51,7 +51,10 @@ def create():
     db.session.add(new_task)
     db.session.commit()
     
-    return {'message': 'Task created', 'task': {'id': new_task.id, 'title': new_task.title}}
+    return {
+        'message': 'Task created',
+        'task': {'id': new_task.id, 'title': new_task.title}
+    }
 
 
 @app.route('/tasks/<int:task_id>', methods=['PUT'])
