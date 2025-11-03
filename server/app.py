@@ -34,7 +34,7 @@ def list():
                 'status': task.status
             })
         return {'tasks': task_list}
-    except:
+    except Exception:
         return {'tasks': 'none'}
 
 
@@ -86,8 +86,9 @@ def check():
     try:
         db.engine.connect()
         return "Database Functional"
-    except:
+    except Exception:
         return "Database Failed", 404
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)
+    

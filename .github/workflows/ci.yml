@@ -29,6 +29,17 @@ jobs:
         cd server
         python -m py_compile app.py
         echo "Syntax check passed"
+    
     - name: Test Docker build
       run: |
         docker build -t task-tracker-test -f server/Dockerfile .
+    
+    - name: Run Flake8 linting
+      run: |
+        cd server
+        flake8 app.py --max-line-length=88
+        
+    - name: Run Black code formatting check
+      run: |
+        cd server
+        black --check app.py
