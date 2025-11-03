@@ -1,7 +1,8 @@
 FROM python:3.11-slim
 WORKDIR /app
-COPY requirements.txt ./
+COPY server/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
+ENV TEMPLATE_PATH=/app/frontend/templates
 EXPOSE 5000
-CMD ["python3", "app.py"]
+CMD ["python3", "server/app.py"]

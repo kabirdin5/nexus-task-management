@@ -1,9 +1,13 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, render_template
 from flask_sqlalchemy import SQLAlchemy
 import os
 
 
-app = Flask(__name__)
+app = Flask(
+    __name__, 
+    template_folder=os.getenv('TEMPLATE_PATH', '/app/frontend/templates')
+)
+
 app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL')
 db = SQLAlchemy(app)
 
@@ -75,7 +79,7 @@ def delete(task_id):
 
 @app.route('/')
 def home():
-    return "Hello Devops"
+    return render_template('index.html')
 
 @app.route('/check')
 def check():
