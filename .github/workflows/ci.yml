@@ -1,0 +1,34 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+        
+    - name: Install dependencies
+      run: |
+        cd server
+        pip install -r requirements.txt
+        
+    - name: Run basic syntax check
+      run: |
+        cd server
+        python -m py_compile app.py
+        echo "Syntax check passed"
+    - name: Test Docker build
+      run: |
+        docker build -t task-tracker-test -f server/Dockerfile .
