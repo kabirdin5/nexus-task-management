@@ -41,16 +41,13 @@ def list():
 @app.route('/tasks', methods=['POST'])
 def create():
     data = request.get_json()
-    
     new_task = Task(
         title=data['title'],
         description=data.get('description', ''),
         status=data.get('status', 'To Do')
     )
-    
     db.session.add(new_task)
     db.session.commit()
-    
     return {
         'message': 'Task created',
         'task': {'id': new_task.id, 'title': new_task.title}
@@ -61,11 +58,9 @@ def create():
 def update(task_id):
     task = Task.query.get_or_404(task_id)
     data = request.get_json()
-    
     task.title = data.get('title', task.title)
     task.description = data.get('description', task.description)
     task.status = data.get('status', task.status)
-
     db.session.commit()
     return jsonify({'message': 'Task updated', 'id': task.id})
 
