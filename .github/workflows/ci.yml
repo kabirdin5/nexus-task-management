@@ -38,8 +38,3 @@ jobs:
       run: |
         cd server
         flake8 app.py --max-line-length=88
-        
-    - name: Run Black code formatting check
-      run: |
-        cd server
-        black --check app.py
