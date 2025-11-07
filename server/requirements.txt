@@ -2,4 +2,5 @@ flask
 flask_sqlalchemy
 psycopg2-binary
 python-dotenv
-flake8>=6.0.0
+flake8
+flask-login

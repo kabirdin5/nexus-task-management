@@ -1,76 +1,40 @@
-from flask import Flask, request, jsonify, render_template
-from flask_sqlalchemy import SQLAlchemy
+from flask import Flask, render_template
+from flask_login import LoginManager
 import os
+from models import db, User
+import time
 
+
+base_dir = os.path.dirname(os.path.abspath(__file__)) 
+project_root = os.path.dirname(base_dir)            
+static_dir = os.path.join(project_root, 'frontend', 'static')
+template_dir = os.path.join(project_root, 'frontend', 'templates')
 
 app = Flask(
     __name__,
-    template_folder=os.getenv('TEMPLATE_PATH', '/app/frontend/templates')
+    template_folder=template_dir,
+    static_folder=static_dir
 )
 
+app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'dev-secret-key')
 app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL')
-db = SQLAlchemy(app)
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 
-class Task(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    title = db.Column(db.String(100), nullable=False)
-    description = db.Column(db.Text)
-    status = db.Column(db.String(20), default='todo')
-    created_at = db.Column(db.DateTime, default=db.func.now())
+db.init_app(app)
+
+login_manager = LoginManager()
+login_manager.init_app(app)
+login_manager.login_view = 'auth.login'
 
 
-@app.route('/tasks')
-def list():
-    db.create_all()
-    tasks = Task.query.all()
-    task_list = []
-    try:
-        for task in tasks:
-            task_list.append({
-                'id': task.id,
-                'title': task.title,
-                'description': task.description,
-                'status': task.status
-            })
-        return {'tasks': task_list}
-    except Exception:
-        return {'tasks': 'none'}
+@login_manager.user_loader
+def load_user(user_id):
+    return User.query.get(int(user_id))
 
 
-@app.route('/tasks', methods=['POST'])
-def create():
-    data = request.get_json()
-    new_task = Task(
-        title=data['title'],
-        description=data.get('description', ''),
-        status=data.get('status', 'To Do')
-    )
-    db.session.add(new_task)
-    db.session.commit()
-    return {
-        'message': 'Task created',
-        'task': {'id': new_task.id, 'title': new_task.title}
-    }
-
-
-@app.route('/tasks/<int:task_id>', methods=['PUT'])
-def update(task_id):
-    task = Task.query.get_or_404(task_id)
-    data = request.get_json()
-    task.title = data.get('title', task.title)
-    task.description = data.get('description', task.description)
-    task.status = data.get('status', task.status)
-    db.session.commit()
-    return jsonify({'message': 'Task updated', 'id': task.id})
-
-
-@app.route('/tasks/<int:task_id>', methods=['DELETE'])
-def delete(task_id):
-    task = Task.query.get_or_404(task_id)
-    db.session.delete(task)
-    db.session.commit()
-    return {'message': 'Task deleted'}
+from auth.routes import auth_bp
+app.register_blueprint(auth_bp, url_prefix='/auth')
 
 
 @app.route('/')
@@ -78,14 +42,34 @@ def home():
     return render_template('index.html')
 
 
-@app.route('/check')
-def check():
+@app.route('/debug-db')
+def debug_database():
+    users = User.query.all()
+    
+    user_list = []
+    for user in users:
+        user_list.append({
+            'id': user.id,
+            'username': user.username,
+            'email': user.email
+        })
+    
+    return {
+        'users': user_list
+    }
+
+
+@app.route('/health')
+def health():
     try:
         db.engine.connect()
         return "Database Functional"
     except Exception:
         return "Database Failed", 404
-
+    
 
 if __name__ == '__main__':
+    with app.app_context():
+        time.sleep(3)   
+        db.create_all()
     app.run(host='0.0.0.0', port=5000, debug=True)
