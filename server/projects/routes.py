@@ -1,0 +1,38 @@
+from flask import Blueprint, jsonify, request, render_template
+from flask_login import login_required, current_user
+from models import Project, db
+
+projects_bp = Blueprint('projects', __name__)
+
+@projects_bp.route("/projects-page")
+@login_required
+def projects_page():
+    return render_template('main/projects.html')
+
+@projects_bp.route('/projects', methods=['GET'])
+@login_required
+def get_projects():
+    projects = Project.query.filter_by(user_id=current_user.id).all()
+    return jsonify([{
+        'id': p.id,
+        'name': p.name,
+        'description': p.description,
+        'created_at': p.created_at.isoformat()
+    } for p in projects])
+
+
+@projects_bp.route('/projects', methods=['POST'])
+@login_required
+def create_project():
+    data = request.get_json()
+
+    new_project = Project(
+        name=data['name'],
+        description=data.get('description', ''),
+        user_id=current_user.id
+    )
+
+    db.session.add(new_project)
+    db.session.commit()
+    
+    return jsonify(new_project.to_dict()), 201

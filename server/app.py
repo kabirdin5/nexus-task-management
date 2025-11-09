@@ -4,6 +4,7 @@ import os
 from models import db, User
 import time
 from auth.routes import auth_bp
+from projects.routes import projects_bp
 
 
 base_dir = os.path.dirname(os.path.abspath(__file__))
@@ -16,7 +17,9 @@ app = Flask(__name__, template_folder=template_dir, static_folder=static_dir)
 app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "dev-secret-key")
 app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
 app.register_blueprint(auth_bp, url_prefix="/auth")
+app.register_blueprint(projects_bp)
 
 db.init_app(app)
 
@@ -32,7 +35,7 @@ def load_user(user_id):
 
 @app.route("/")
 def home():
-    return render_template("index.html")
+    return render_template("home/index.html")
 
 
 @app.route("/health")

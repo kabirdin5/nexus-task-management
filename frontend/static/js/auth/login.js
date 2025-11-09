@@ -20,7 +20,7 @@ document.getElementById('loginForm').addEventListener('submit', async function(e
             if (response.ok) {
                 showMessage(data.message, 'success');
                 setTimeout(() => {
-                    window.location.href = '/';
+                    window.location.href = '/projects-page';
                 }, 1000);
             } else {
                 showMessage(data.message, 'error');

@@ -5,22 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
-    <div class="nav">
-        <h1>Nexus</h1>
-        <div class="nav-links">
+    <div>
+        <div>
             {% if current_user.is_authenticated %}
-                <span>Welcome, {{ current_user.username }}!</span>
                 <a href="#" onclick="logout()">Logout</a>
             {% else %}
-                <a href="/auth/login-page">Login</a>
-                <a href="/auth/register-page">Register</a>
+                <a href="/">Home</a>
             {% endif %}
         </div>
     </div>
 
-    <div class="container">
+    <div>
+        {% block content %}
+        {% endblock %}
     </div>
-
     <script src="{{ url_for('static', filename='js/index.js') }}"></script>
 </body>
 </html>

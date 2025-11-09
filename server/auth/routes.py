@@ -34,18 +34,7 @@ def register():
     db.session.commit()
 
     login_user(new_user)
-
-    return jsonify(
-        {
-            "message": "User created",
-            "user": {
-                "id": new_user.id,
-                "username": new_user.username,
-                "email": new_user.email,
-                "password": new_user.password,
-            },
-        }
-    )
+    return jsonify({"message": "Registered successfully"})
 
 
 @auth_bp.route("/login", methods=["POST"])
@@ -56,16 +45,7 @@ def login():
 
     if user and user.password == data["password"]:
         login_user(user)
-        return jsonify(
-            {
-                "message": "Login successful",
-                "user": {
-                    "id": user.id,
-                    "username": user.username,
-                    "email": user.email,
-                },
-            }
-        )
+        return jsonify({"message": "Logged in successfully"})
     else:
         return jsonify({"error": "Email or Password incorrect"}), 401
 
@@ -74,16 +54,4 @@ def login():
 @login_required
 def logout():
     logout_user()
-    return jsonify({"message": "Logout successful"})
-
-
-@auth_bp.route("/me")
-@login_required
-def get_current_user():
-    return jsonify(
-        {
-            "id": current_user.id,
-            "username": current_user.username,
-            "email": current_user.email,
-        }
-    )
+    return jsonify({"message": "Logged out successfully"})
