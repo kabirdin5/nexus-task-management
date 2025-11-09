@@ -18,20 +18,15 @@ document.getElementById('loginForm').addEventListener('submit', async function(e
             const data = await response.json();
             
             if (response.ok) {
-                showMessage('Login successful!', 'success');
+                showMessage(data.message, 'success');
                 setTimeout(() => {
                     window.location.href = '/';
                 }, 1000);
             } else {
-                showMessage(data.error || 'Login failed!', 'error');
+                showMessage(data.message, 'error');
             }
         } catch (error) {
             showMessage('Error: ' + error.message, 'error');
         }
     });
     
-    function showMessage(text, type) {
-        const messageDiv = document.getElementById('message');
-        messageDiv.textContent = text;
-        messageDiv.className = `message ${type}`;
-    }

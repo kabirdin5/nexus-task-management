@@ -18,18 +18,12 @@ document.getElementById('registerForm').addEventListener('submit', async functio
     const data = await response.json();
     
     if (response.ok) {
-        showMessage('Registration successful!', 'success');
+        showMessage(data.message, 'success');
         setTimeout(() => { 
             window.location.href = '/';
         }, 1000);
     } else {
-        showMessage(data.error || 'Registration failed!', 'error');
+        showMessage(data.message, 'error');
     }
         
     });
-    
-    function showMessage(text, type) {
-        const messageDiv = document.getElementById('message');
-        messageDiv.textContent = text;
-        messageDiv.className = `message ${type}`;
-    }
