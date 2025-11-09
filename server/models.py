@@ -11,7 +11,7 @@ class User(UserMixin, db.Model):
     password = db.Column(db.String(100))
     dateCreated = db.Column(db.DateTime, default=db.func.now())
 
-    projects = db.relationship('Project', backref='user', lazy=True)
+    projects = db.relationship("Project", backref="user", lazy=True)
 
 
 class Project(db.Model):
@@ -19,4 +19,4 @@ class Project(db.Model):
     name = db.Column(db.String(100), nullable=False)
     description = db.Column(db.Text)
 
-    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
