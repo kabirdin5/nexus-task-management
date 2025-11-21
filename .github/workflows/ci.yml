@@ -10,6 +10,7 @@ on:
 
 env:
   PYTHON_VERSION: '3.11'
+  SQLALCHEMY_DATABASE_URI: "sqlite:///test.db"
 
 jobs:
   lint-and-test:
