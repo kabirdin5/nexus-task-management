@@ -10,11 +10,12 @@ on:
 
 env:
   PYTHON_VERSION: '3.11'
-  SQLALCHEMY_DATABASE_URI: "sqlite:///test.db"
+  DATABASE_URL: "sqlite:///test.db"  
 
 jobs:
   lint-and-test:
     runs-on: ubuntu-latest
+    environment: test 
     
     steps:
     - name: Checkout code
@@ -64,10 +65,18 @@ jobs:
         
     - name: Test Docker image
       run: |
+        # Clean up any existing container first
+        docker rm -f test-server 2>/dev/null || true
+        
         # Test that the container starts properly
         docker run -d --name test-server -p 5000:5000 nexus-server
-        sleep 5
+        sleep 10
         docker ps | grep nexus-server && echo "Nexus container running successfully"
+        
+        # Test the app actually responds
+        docker logs test-server
+        curl -f http://localhost:5000/health && echo "App is healthy"
+        
         docker stop test-server
         docker rm test-server
 

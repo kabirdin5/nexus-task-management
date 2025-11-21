@@ -15,7 +15,7 @@ template_dir = os.path.join(project_root, "frontend", "templates")
 app = Flask(__name__, template_folder=template_dir, static_folder=static_dir)
 
 app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "dev-secret-key")
-app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
+app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL", "sqlite:///test.db")
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 app.register_blueprint(auth_bp, url_prefix="/auth")
