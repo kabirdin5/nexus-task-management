@@ -8,7 +8,7 @@ projects_bp = Blueprint("projects", __name__)
 @projects_bp.route("/projects-page")
 @login_required
 def projects_page():
-    return render_template("main/projects.html")
+    return render_template("projects/display.html")
 
 
 @projects_bp.route("/projects", methods=["GET"])
@@ -28,6 +28,12 @@ def get_projects():
     )
 
 
+@projects_bp.route("/projects/create") 
+@login_required
+def create_project_page():
+    return render_template("projects/create.html")
+
+
 @projects_bp.route("/projects", methods=["POST"])
 @login_required
 def create_project():
@@ -36,10 +42,11 @@ def create_project():
     new_project = Project(
         name=data["name"],
         description=data.get("description", ""),
-        user_id=current_user.id,
+        user_id=current_user.id
     )
 
     db.session.add(new_project)
     db.session.commit()
 
     return jsonify(new_project.to_dict()), 201
+    
