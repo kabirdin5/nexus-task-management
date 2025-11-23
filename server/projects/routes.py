@@ -28,7 +28,7 @@ def get_projects():
     )
 
 
-@projects_bp.route("/projects/create") 
+@projects_bp.route("/projects/create")
 @login_required
 def create_project_page():
     return render_template("projects/create.html")
@@ -38,15 +38,11 @@ def create_project_page():
 @login_required
 def create_project():
     data = request.get_json()
-
     new_project = Project(
         name=data["name"],
         description=data.get("description", ""),
-        user_id=current_user.id
+        user_id=current_user.id,
     )
-
     db.session.add(new_project)
     db.session.commit()
-
     return jsonify(new_project.to_dict()), 201
-    

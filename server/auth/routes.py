@@ -26,8 +26,7 @@ def register():
         return jsonify({"error": "Email already exists"}), 400
 
     new_user = User(
-        username=data["username"], email=data["email"],
-        password=data["password"]
+        username=data["username"], email=data["email"], password=data["password"]
     )
 
     db.session.add(new_user)
