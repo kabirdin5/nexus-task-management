@@ -1,4 +1,4 @@
-from flask import Blueprint, jsonify, request, render_template, abort
+from flask import Blueprint, jsonify, request, render_template
 from flask_login import login_required, current_user
 from models import Task, Project, db
 
@@ -6,10 +6,7 @@ tasks_bp = Blueprint("tasks", __name__)
 
 
 def verify_project(project_id):
-    project = Project.query.filter_by(
-        id=project_id, 
-        user_id=current_user.id
-    ).first()
+    project = Project.query.filter_by(id=project_id, user_id=current_user.id).first()
     if not project:
         return None
     return project
@@ -53,4 +50,3 @@ def create_task(project_id):
     db.session.add(new_task)
     db.session.commit()
     return jsonify(new_task.to_dict()), 201
-    
