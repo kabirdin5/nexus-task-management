@@ -45,6 +45,7 @@ def create_task(project_id):
     new_task = Task(
         name=data["name"],
         description=data.get("description", ""),
+        status=data.get("status", "todo"),
         project_id=project_id,
     )
     db.session.add(new_task)

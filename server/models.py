@@ -35,8 +35,7 @@ class Task(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100), nullable=False)
     description = db.Column(db.Text)
-    created_at = db.Column(db.DateTime, default=db.func.now())
-
+    status = db.Column(db.String(20), nullable=False)
     project_id = db.Column(db.Integer, db.ForeignKey("project.id"), nullable=False)
 
     def to_dict(self):
@@ -44,5 +43,5 @@ class Task(db.Model):
             "id": self.id,
             "name": self.name,
             "description": self.description,
-            "created_at": self.created_at.isoformat(),
+            "status": self.status,
         }

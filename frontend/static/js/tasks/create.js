@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const formData = {
         name: document.getElementById("taskName").value,
         description: document.getElementById("taskDescription").value,
+        status: "todo",
       };
       console.log(formData);
       try {
@@ -21,9 +22,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
         if (response.ok) {
           window.location.href = `/projects/${projectId}`;
-        } 
-        else {
-            showMessage("test");
         }
       } catch (error) {
         showMessage("Failed to create task (Error)", "error");

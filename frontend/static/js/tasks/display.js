@@ -8,7 +8,7 @@ async function loadTasks(projectId) {
       <div class="task-item">
           <h3>${escapeHtml(task.name)}</h3>
           <p>${escapeHtml(task.description || "NA")}</p>
-          <small>Created: ${new Date(task.created_at).toLocaleDateString()}</small>
+          <small>Status: ${escapeHtml(task.status)}</small>
       </div>
       `).join('');
   } catch (error) {
