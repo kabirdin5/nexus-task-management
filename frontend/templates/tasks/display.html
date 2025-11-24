@@ -1,0 +1,21 @@
+{% extends "base.html" %} 
+
+{% block content %}
+
+<a href="/projects-page">Return to Projects</a>
+
+<h1>{{ project.name }}</h1>
+<p>{{ project.description or 'NA' }}</p>
+
+<div id="message"></div>
+
+<a href="/tasks/create/{{ project.id }}">Create Task</a>
+
+<div class="tasks-section">
+  <h2>Tasks</h2>
+  <div id="tasksList"></div>
+</div>
+
+<script src="{{ url_for('static', filename='js/index.js') }}"></script>
+<script src="{{ url_for('static', filename='js/tasks/display.js') }}"></script>
+{% endblock %}

@@ -5,6 +5,7 @@ from models import db, User
 import time
 from auth.routes import auth_bp
 from projects.routes import projects_bp
+from tasks.routes import tasks_bp
 
 
 base_dir = os.path.dirname(os.path.abspath(__file__))
@@ -20,6 +21,7 @@ app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 app.register_blueprint(auth_bp, url_prefix="/auth")
 app.register_blueprint(projects_bp)
+app.register_blueprint(tasks_bp)
 
 db.init_app(app)
 

@@ -1,27 +1,19 @@
-document.addEventListener('DOMContentLoaded', function() {
-    loadProjects();
-});
-
-async function loadProjects() {
+document.addEventListener('DOMContentLoaded', async function() {
     try {
         const response = await fetch('/projects');
         const projects = await response.json();
         
         const projectsContainer = document.getElementById('projectsList');
-        if (projectsContainer) {
-            if (projects.length === 0) {
-                projectsContainer.innerHTML = '<p>No projects yet. Create your first project!</p>';
-            } else {
-                projectsContainer.innerHTML = projects.map(project => `
-                    <div class="project-item">
-                        <h3>${escapeHtml(project.name)}</h3>
-                        <p>${escapeHtml(project.description || 'No description')}</p>
-                        <small>Created: ${new Date(project.created_at).toLocaleDateString()}</small>
-                    </div>
-                `).join('');
-            }
-        }
+        projectsContainer.innerHTML = projects.map(project => `
+            <a href="/projects/${project.id}" class="project-item">
+                <div>
+                    <h3>${escapeHtml(project.name)}</h3>
+                    <p>${escapeHtml(project.description || 'No description')}</p>
+                    <small>Created: ${new Date(project.created_at).toLocaleDateString()}</small>
+                </div>
+            </a>
+        `).join('');
     } catch (error) {
-        showMessage('Error loading projects', 'error');
+        showMessage('Projects not found (Error)', 'error');
     }
-}
+});

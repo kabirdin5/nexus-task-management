@@ -28,6 +28,18 @@ def get_projects():
     )
 
 
+@projects_bp.route("/projects/<int:project_id>", methods=["GET"])
+@login_required
+def get_project(project_id):
+    project = Project.query.filter_by(
+        id=project_id, 
+        user_id=current_user.id
+    ).first()
+    if not project:
+        return jsonify({"error": "Project not found"}), 404
+    return render_template("tasks/display.html", project=project)
+
+
 @projects_bp.route("/projects/create")
 @login_required
 def create_project_page():
