@@ -1,8 +1,9 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, redirect
 from flask_login import LoginManager
 import os
 from models import db, User
 import time
+import secrets
 from auth.routes import auth_bp
 from projects.routes import projects_bp
 from tasks.routes import tasks_bp
@@ -15,7 +16,7 @@ template_dir = os.path.join(project_root, "frontend", "templates")
 
 app = Flask(__name__, template_folder=template_dir, static_folder=static_dir)
 
-app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "dev-secret-key")
+app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", secrets.token_hex(16))
 app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL", "sqlite:///test.db")
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
@@ -28,6 +29,11 @@ db.init_app(app)
 login_manager = LoginManager()
 login_manager.init_app(app)
 login_manager.login_view = "auth.login"
+
+
+@login_manager.unauthorized_handler
+def unauthorized():
+    return redirect("/")
 
 
 @login_manager.user_loader
