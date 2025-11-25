@@ -47,11 +47,17 @@ def create_project_page():
 @login_required
 def create_project():
     data = request.get_json()
-    new_project = Project(
-        name=data["name"],
-        description=data.get("description", ""),
-        user_id=current_user.id,
-    )
+    new_project = Project(name=data["name"], description=data.get("description", ""), user_id=current_user.id)
     db.session.add(new_project)
     db.session.commit()
     return jsonify(new_project.to_dict()), 201
+
+
+@projects_bp.route('/projects/<int:project_id>', methods=['DELETE'])
+@login_required
+def delete_project(project_id):
+    project = Project.query.get_or_404(id=project_id, user_id=current_user.id).first()
+    db.session.delete(project)
+    db.session.commit()
+    return jsonify({"message": "Project deleted"})
+    

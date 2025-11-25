@@ -19,11 +19,11 @@ if (page.includes("/auth/login")) {
 } else if (page.includes("/auth/register")) {
   import("./auth/register.js");
 } else if (page.includes("/projects-page")) {
-  import("./projects/display.js");
+  import("./projects.js");
 } else if (page.includes("/projects/create")) {
   import("./projects/create.js");
 } else if (/^\/projects\/\d+$/.test(page)) {
-  import("./tasks/display.js");
+  import("./tasks.js");
 } else if (page.includes("/tasks/create")) {
   import("./tasks/create.js");
 }

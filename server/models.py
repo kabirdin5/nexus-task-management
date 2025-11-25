@@ -21,6 +21,7 @@ class Project(db.Model):
     created_at = db.Column(db.DateTime, default=db.func.now())
 
     user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
+    tasks = db.relationship("Task", backref="project", lazy=True, cascade="all, delete-orphan") # AI Generated
 
     def to_dict(self):
         return {
