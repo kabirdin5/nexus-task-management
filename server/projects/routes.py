@@ -1,4 +1,4 @@
-from flask import Blueprint, jsonify, request, render_template
+from flask import Blueprint, jsonify, request, render_template, redirect
 from flask_login import login_required, current_user
 from models import Project, db
 
@@ -57,10 +57,10 @@ def create_project():
     return jsonify(new_project.to_dict()), 201
 
 
-@projects_bp.route("/projects/<int:project_id>", methods=["DELETE"])
+@projects_bp.route("/projects/<int:project_id>/delete")
 @login_required
 def delete_project(project_id):
-    project = Project.query.get_or_404(id=project_id, user_id=current_user.id).first()
+    project = Project.query.filter_by(id=project_id, user_id=current_user.id).first()
     db.session.delete(project)
     db.session.commit()
-    return jsonify({"message": "Project deleted"})
+    return redirect("/projects-page")

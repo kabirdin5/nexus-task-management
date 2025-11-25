@@ -1,4 +1,3 @@
-// Display Tasks
 async function displayTasks(projectId) {
   try {
     const response = await fetch(`/tasks/${projectId}`);
@@ -11,12 +10,16 @@ async function displayTasks(projectId) {
           <p>${escapeHtml(task.description || "NA")}</p>
           <small>Status: ${escapeHtml(task.status)}</small>
       </div>
+      <form method="GET" action="/tasks/${projectId}/${task.id}/delete" 
+          onsubmit="return confirm('Are you sure you want to delete this task?');">
+        <button type="submit">Delete</button>
+      </form> 
       `).join('');
   } catch (error) {
     showMessage(tasks.error, "error");
   }
 }
-
+// Display Tasks
 document.addEventListener("DOMContentLoaded", function () {
   // AI Generated (4 lines below)
   const pathParts = window.location.pathname.split("/");
@@ -61,3 +64,24 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 });
+
+
+// Delete Task
+async function deleteTask(projectId, taskId) {
+  if (!confirm('Are you sure you want to delete this task?')) {
+      return;
+  }
+  try {
+      const response = await fetch(`/tasks/${projectId}/${taskId}`, {
+          method: 'DELETE',
+          headers: {
+              'Content-Type': 'application/json',
+          }
+      });        
+      if (response.ok) {
+          window.location.href = `/projects/${projectId}`;
+      }
+  } catch (error) {
+      showMessage('Failed to delete task (Error)', 'error');
+  }
+}

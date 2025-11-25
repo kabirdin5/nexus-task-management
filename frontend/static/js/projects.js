@@ -13,6 +13,10 @@ document.addEventListener('DOMContentLoaded', async function() {
                     <small>Created: ${new Date(project.created_at).toLocaleDateString()}</small>
                 </div>
             </a>
+        <form method="GET" action="/projects/${project.id}/delete" 
+              onsubmit="return confirm('Are you sure you want to delete this project?');">
+            <button type="submit">Delete</button>
+        </form>
         `).join('');
     } catch (error) {
         showMessage(projects.error, 'error');
@@ -45,3 +49,26 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 });
+
+
+// Delete Project
+async function deleteProject(projectId, event) {
+    event.stopPropagation();
+    event.preventDefault();
+    if (!confirm('Are you sure you want to delete this project?')) {
+        return;
+    }
+    try {
+        const response = await fetch(`/projects/${projectId}`, {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        });        
+        if (response.ok) {
+            location.reload();
+        }
+    } catch (error) {
+        showMessage('Failed to delete project (Error)', 'error');
+    }
+}

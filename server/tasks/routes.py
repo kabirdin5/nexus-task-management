@@ -1,4 +1,4 @@
-from flask import Blueprint, jsonify, request, render_template
+from flask import Blueprint, jsonify, request, render_template, redirect
 from flask_login import login_required, current_user
 from models import Task, Project, db
 
@@ -51,3 +51,12 @@ def create_task(project_id):
     db.session.add(new_task)
     db.session.commit()
     return jsonify(new_task.to_dict()), 201
+
+
+@tasks_bp.route("/tasks/<int:project_id>/<int:task_id>/delete")
+@login_required
+def delete_task(project_id, task_id):
+    task = Task.query.filter_by(id=task_id, project_id=project_id).first()
+    db.session.delete(task)
+    db.session.commit()
+    return redirect(f"/projects/{project_id}")
