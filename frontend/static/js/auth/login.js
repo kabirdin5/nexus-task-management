@@ -23,7 +23,7 @@ document.getElementById('loginForm').addEventListener('submit', async function(e
                     window.location.href = '/projects-page';
                 }, 1000);
             } else {
-                showMessage(data.message, 'error');
+                showMessage(data.error, 'error');
             }
         } catch (error) {
             showMessage('Error: ' + error.message, 'error');

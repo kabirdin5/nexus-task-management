@@ -14,6 +14,6 @@ document.addEventListener('DOMContentLoaded', async function() {
             </a>
         `).join('');
     } catch (error) {
-        showMessage('Projects not found (Error)', 'error');
+        showMessage(projects.error, 'error');
     }
 });

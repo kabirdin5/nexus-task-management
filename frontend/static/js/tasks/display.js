@@ -1,4 +1,4 @@
-async function loadTasks(projectId) {
+async function displayTasks(projectId) {
   try {
     const response = await fetch(`/tasks/${projectId}`);
     const tasks = await response.json();
@@ -12,7 +12,7 @@ async function loadTasks(projectId) {
       </div>
       `).join('');
   } catch (error) {
-    showMessage("Tasks not found (Error)", "error");
+    showMessage(tasks.error, "error");
   }
 }
 
@@ -24,7 +24,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (projectIdIndex !== -1 && pathParts[projectIdIndex + 1]) {
     const projectId = parseInt(pathParts[projectIdIndex + 1]);
     if (!isNaN(projectId)) {
-      loadTasks(projectId);
+      displayTasks(projectId);
     }
   }
 });

@@ -1,4 +1,4 @@
-from flask import Blueprint, request, jsonify, render_template
+from flask import Blueprint, request, jsonify, render_template, redirect
 from flask_login import login_user, logout_user, login_required
 from models import db, User
 
@@ -46,11 +46,11 @@ def login():
         login_user(user)
         return jsonify({"message": "Logged in successfully"})
     else:
-        return jsonify({"error": "Email or Password incorrect"}), 401
+        return jsonify({"error": "Username or Password is incorrect"}), 401
 
 
-@auth_bp.route("/logout", methods=["POST"])
+@auth_bp.route("/logout")
 @login_required
 def logout():
     logout_user()
-    return jsonify({"message": "Logged out successfully"})
+    return redirect("/")
