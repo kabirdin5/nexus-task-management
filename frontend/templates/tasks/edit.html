@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Edit Task</h1>
+<a href="/projects-page">Cancel</a>
+<div class="edit-project-section">
+    <form id="editTaskForm" data-task-id="{{ task.id }}" data-project-id="{{ task.project_id }}">
+        <div class="form-group">
+            <label for="taskName">Task Name:</label>
+            <input type="text" id="taskName" name="name" value="{{ task.name }}" required>
+        </div>
+        <div class="form-group">
+            <label for="taskDescription">Description:</label>
+            <textarea id="taskDescription" name="description" rows="3">{{ task.description or '' }}</textarea>
+        </div>
+        <button type="submit">Update</button>
+    </form>
+</div>
+
+<script src="{{ url_for('static', filename='js/index.js') }}"></script>
+<script src="{{ url_for('static', filename='js/tasks.js') }}"></script>
+{% endblock %}

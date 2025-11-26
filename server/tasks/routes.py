@@ -60,3 +60,21 @@ def delete_task(project_id, task_id):
     db.session.delete(task)
     db.session.commit()
     return redirect(f"/projects/{project_id}")
+
+
+@tasks_bp.route("/tasks/<int:project_id>/<int:task_id>/edit")
+@login_required
+def edit_task_page(project_id, task_id):
+    task = Task.query.filter_by(id=task_id, project_id=project_id).first()
+    return render_template("tasks/edit.html", task=task)
+
+
+@tasks_bp.route("/tasks/<int:project_id>/<int:task_id>", methods=["PUT"])
+@login_required
+def edit_task(project_id, task_id):
+    task = Task.query.filter_by(id=task_id, project_id=project_id).first()
+    data = request.get_json()
+    task.name = data.get("name", task.name)
+    task.description = data.get("description", task.description)
+    db.session.commit()
+    return jsonify(task.to_dict())

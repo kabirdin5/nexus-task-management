@@ -32,8 +32,6 @@ def get_projects():
 @login_required
 def get_project(project_id):
     project = Project.query.filter_by(id=project_id, user_id=current_user.id).first()
-    if not project:
-        return jsonify({"error": "Project not found"}), 404
     return render_template("tasks/display.html", project=project)
 
 
@@ -64,3 +62,21 @@ def delete_project(project_id):
     db.session.delete(project)
     db.session.commit()
     return redirect("/projects-page")
+
+
+@projects_bp.route("/projects/<int:project_id>/edit")
+@login_required
+def edit_project_page(project_id):
+    project = Project.query.filter_by(id=project_id, user_id=current_user.id).first()
+    return render_template("projects/edit.html", project=project)
+
+
+@projects_bp.route("/projects/<int:project_id>", methods=["PUT"])
+@login_required
+def edit_project(project_id):
+    project = Project.query.filter_by(id=project_id, user_id=current_user.id).first()
+    data = request.get_json()
+    project.name = data.get("name", project.name)
+    project.description = data.get("description", project.description)
+    db.session.commit()
+    return jsonify(project.to_dict())

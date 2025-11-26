@@ -13,10 +13,11 @@ document.addEventListener('DOMContentLoaded', async function() {
                     <small>Created: ${new Date(project.created_at).toLocaleDateString()}</small>
                 </div>
             </a>
-        <form method="GET" action="/projects/${project.id}/delete" 
-              onsubmit="return confirm('Are you sure you want to delete this project?');">
-            <button type="submit">Delete</button>
-        </form>
+            <a href="/projects/${project.id}/edit">Edit</a>
+            <form method="GET" action="/projects/${project.id}/delete" 
+                    onsubmit="return confirm('Are you sure you want to delete this project?');">
+                <button type="submit">Delete</button>
+            </form>
         `).join('');
     } catch (error) {
         showMessage(projects.error, 'error');
@@ -52,9 +53,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
 // Delete Project
-async function deleteProject(projectId, event) {
-    event.stopPropagation();
-    event.preventDefault();
+async function deleteProject(projectId) {
     if (!confirm('Are you sure you want to delete this project?')) {
         return;
     }
@@ -72,3 +71,31 @@ async function deleteProject(projectId, event) {
         showMessage('Failed to delete project (Error)', 'error');
     }
 }
+
+
+// Edit Project
+document.addEventListener("DOMContentLoaded", function () {
+    const editForm = document.getElementById('editProjectForm');
+    const projectId = editForm.dataset.projectId;
+    editForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const formData = {
+            name: document.getElementById('projectName').value,
+            description: document.getElementById('projectDescription').value
+        };
+        try {
+            const response = await fetch(`/projects/${projectId}`, {
+                method: 'PUT',
+                headers: {
+                'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            });                
+            if (response.ok) {
+                window.location.href = '/projects-page'; 
+            } 
+        } catch (error) {
+            showMessage('Failed to update project (Error)', 'error');
+        }
+    });
+});
