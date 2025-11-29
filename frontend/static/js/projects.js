@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', async function() {
             <a href="/projects/${project.id}" class="project-item">
                 <div>
                     <h3>${escapeHtml(project.name)}</h3>
-                    <p>${escapeHtml(project.description || 'No description')}</p>
+                    <p>${escapeHtml(project.description || ' ')}</p>
                     <small>Created: ${new Date(project.created_at).toLocaleDateString()}</small>
                 </div>
             </a>

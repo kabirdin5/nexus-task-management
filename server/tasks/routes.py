@@ -76,5 +76,6 @@ def edit_task(project_id, task_id):
     data = request.get_json()
     task.name = data.get("name", task.name)
     task.description = data.get("description", task.description)
+    task.status = data.get("status", task.status)
     db.session.commit()
     return jsonify(task.to_dict())

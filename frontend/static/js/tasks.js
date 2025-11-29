@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     tasksContainer.innerHTML = tasks.map((task) => `
       <div class="task-item">
           <h3>${escapeHtml(task.name)}</h3>
-          <p>${escapeHtml(task.description || "NA")}</p>
+          <p>${escapeHtml(task.description || " ")}</p>
           <small>Status: ${escapeHtml(task.status)}</small>
       </div>
       <a href="/tasks/${projectId}/${task.id}/edit">Edit</a>
@@ -83,7 +83,8 @@ document.addEventListener("DOMContentLoaded", function () {
       e.preventDefault();
       const formData = {
           name: document.getElementById('taskName').value,
-          description: document.getElementById('taskDescription').value
+          description: document.getElementById('taskDescription').value,
+          status: document.getElementById('taskStatus').value,
       };
       try {
           const response = await fetch(`/tasks/${projectId}/${taskId}`, {

@@ -2,13 +2,14 @@ services:
   server:
     build:
       context: .
-      dockerfile: server/Dockerfile       
+      dockerfile: Dockerfile       
     container_name: nexus-app
     ports:
       - "5000:5000"
     environment:
       - FLASK_ENV=development
-      - DATABASE_URL=postgresql://postgres:secretdbpass321@db:5432/nexus-db
+      - DATABASE_URL=postgresql://postgres:secretdbpass321@db:5432/nexus-db #local db
+    command: python3 /app/server/app.py
     depends_on:
       - db 
   db:  

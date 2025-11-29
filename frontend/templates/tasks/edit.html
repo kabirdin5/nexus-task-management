@@ -13,6 +13,14 @@
             <label for="taskDescription">Description:</label>
             <textarea id="taskDescription" name="description" rows="3">{{ task.description or '' }}</textarea>
         </div>
+        <div class="form-group">
+            <label for="taskStatus">Status:</label>
+            <select id="taskStatus" name="status">
+                <option value="To Do" {% if task.status == 'To Do' %}selected{% endif %}>To Do</option>
+                <option value="In Progress" {% if task.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                <option value="Done" {% if task.status == 'Done' %}selected{% endif %}>Done</option>
+            </select>
+        </div>
         <button type="submit">Update</button>
     </form>
 </div>

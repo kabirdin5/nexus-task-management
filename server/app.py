@@ -1,4 +1,4 @@
-from flask import Flask, render_template, redirect
+from flask import Flask, render_template, redirect, jsonify
 from flask_login import LoginManager
 import os
 from models import db, User
@@ -17,7 +17,7 @@ template_dir = os.path.join(project_root, "frontend", "templates")
 app = Flask(__name__, template_folder=template_dir, static_folder=static_dir)
 
 app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", secrets.token_hex(16))
-app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL", "sqlite:///test.db")
+app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL", "sqlite:///test.db")
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 app.register_blueprint(auth_bp, url_prefix="/auth")
@@ -59,4 +59,4 @@ if __name__ == "__main__":
     with app.app_context():
         time.sleep(3)
         db.create_all()
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)) , debug=True)
