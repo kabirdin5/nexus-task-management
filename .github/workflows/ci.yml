@@ -61,7 +61,7 @@ jobs:
       
     - name: Build server Docker image
       run: |
-        docker build -t nexus-server -f server/Dockerfile .
+        docker build -t nexus-server -f Dockerfile .
         
     - name: Test Docker image
       run: |
