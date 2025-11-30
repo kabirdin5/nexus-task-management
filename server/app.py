@@ -4,10 +4,10 @@ import os
 from models import db, User
 import time
 import secrets
+import logging
 from auth.routes import auth_bp
 from projects.routes import projects_bp
 from tasks.routes import tasks_bp
-
 
 base_dir = os.path.dirname(os.path.abspath(__file__))
 project_root = os.path.dirname(base_dir)
@@ -32,19 +32,30 @@ login_manager = LoginManager()
 login_manager.init_app(app)
 login_manager.login_view = "auth.login"
 
+logger = logging.getLogger("app")
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    handlers=[logging.StreamHandler()],
+)
+
 
 @login_manager.unauthorized_handler
 def unauthorized():
+    logger.warning("Unauthorized access attempt - redirecting to home")
     return redirect("/")
 
 
 @login_manager.user_loader
 def load_user(user_id):
+    logger.debug(f"Loading user with ID: {user_id}")
     return User.query.get(int(user_id))
 
 
 @app.route("/")
 def home():
+    logger.info("Home page accessed")
     return render_template("home/index.html")
 
 
@@ -52,12 +63,15 @@ def home():
 def health():
     try:
         db.engine.connect()
+        logger.info("Health check passed - database connection successful")
         return "Database Functional"
     except Exception:
+        logger.critical("Health check failed - database connection error")
         return "Database Failed", 404
 
 
 if __name__ == "__main__":
+    logger.info("Application starting up")
     with app.app_context():
         time.sleep(3)
         db.create_all()
