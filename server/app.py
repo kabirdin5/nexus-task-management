@@ -77,7 +77,6 @@ if __name__ == "__main__":
         time.sleep(3)
         inspector = inspect(db.engine)
         existing_tables = inspector.get_table_names()
-        
         if not existing_tables:
             logger.info("Creating database tables...")
             db.create_all()
