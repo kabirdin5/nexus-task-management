@@ -8,6 +8,7 @@ import logging
 from auth.routes import auth_bp
 from projects.routes import projects_bp
 from tasks.routes import tasks_bp
+from sqlalchemy import inspect
 
 base_dir = os.path.dirname(os.path.abspath(__file__))
 project_root = os.path.dirname(base_dir)
@@ -30,7 +31,7 @@ db.init_app(app)
 
 login_manager = LoginManager()
 login_manager.init_app(app)
-login_manager.login_view = "auth.login"
+login_manager.login_view = "auth.login_page"
 
 logger = logging.getLogger("app")
 
@@ -74,5 +75,12 @@ if __name__ == "__main__":
     logger.info("Application starting up")
     with app.app_context():
         time.sleep(3)
-        db.create_all()
+        inspector = inspect(db.engine)
+        existing_tables = inspector.get_table_names()
+        
+        if not existing_tables:
+            logger.info("Creating database tables...")
+            db.create_all()
+        else:
+            logger.debug("Database tables already exist, skipping creation")
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)), debug=True)
