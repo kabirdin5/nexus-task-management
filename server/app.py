@@ -1,5 +1,5 @@
 from flask import Flask, render_template, redirect
-from flask_login import LoginManager
+from flask_login import LoginManager, current_user
 import os
 from models import db, User
 import time
@@ -10,6 +10,12 @@ from projects.routes import projects_bp
 from tasks.routes import tasks_bp
 from sqlalchemy import inspect
 
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    handlers=[logging.StreamHandler()],
+)
+
 base_dir = os.path.dirname(os.path.abspath(__file__))
 project_root = os.path.dirname(base_dir)
 static_dir = os.path.join(project_root, "frontend", "static")
@@ -17,7 +23,7 @@ template_dir = os.path.join(project_root, "frontend", "templates")
 
 app = Flask(__name__, template_folder=template_dir, static_folder=static_dir)
 
-app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", secrets.token_hex(16))
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", secrets.token_hex(16))
 app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get(
     "DATABASE_URL", "sqlite:///test.db"
 )
@@ -35,12 +41,6 @@ login_manager.login_view = "auth.login_page"
 
 logger = logging.getLogger("app")
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
-    handlers=[logging.StreamHandler()],
-)
-
 
 @login_manager.unauthorized_handler
 def unauthorized():
@@ -56,6 +56,9 @@ def load_user(user_id):
 
 @app.route("/")
 def home():
+    if current_user.is_authenticated:
+        logger.info(f"Authenticated user {current_user.id} redirected to projects page")
+        return redirect("/projects-page")
     logger.info("Home page accessed")
     return render_template("home/index.html")
 

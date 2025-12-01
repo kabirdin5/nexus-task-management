@@ -2,7 +2,10 @@
 document.addEventListener("DOMContentLoaded", async function () {
   try {
     const tasksContainer = document.getElementById("tasksList");
-     const projectId = tasksContainer.dataset.projectId;
+    if (!tasksContainer) {
+        return;
+    }
+    const projectId = tasksContainer.dataset.projectId;
     const response = await fetch(`/tasks/${projectId}`);
     const tasks = await response.json();
     tasksContainer.innerHTML = tasks.map((task) => `
@@ -26,6 +29,9 @@ document.addEventListener("DOMContentLoaded", async function () {
 // Create Task
 document.addEventListener("DOMContentLoaded", function () {
   const taskForm = document.getElementById('taskForm');
+  if (!taskForm) {
+    return;
+  }
   const projectId = taskForm.dataset.projectId;
   taskForm.addEventListener("submit", async function (e) {
     e.preventDefault();
@@ -77,6 +83,9 @@ async function deleteTask(projectId, taskId) {
 // Edit Task
 document.addEventListener("DOMContentLoaded", function () {
   const editForm = document.getElementById('editTaskForm');
+  if (!editForm) {
+    return;
+  }
   const projectId = editForm.dataset.projectId;
   const taskId = editForm.dataset.taskId;
   editForm.addEventListener('submit', async function(e) {

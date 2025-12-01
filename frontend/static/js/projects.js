@@ -28,6 +28,9 @@ document.addEventListener('DOMContentLoaded', async function() {
 // Create Project
 document.addEventListener('DOMContentLoaded', function() {
     const projectForm = document.getElementById('projectForm');
+    if (!projectForm) {
+        return;
+    }
     projectForm.addEventListener('submit', async function(e) {
         e.preventDefault();
         const formData = {
@@ -76,6 +79,9 @@ async function deleteProject(projectId) {
 // Edit Project
 document.addEventListener("DOMContentLoaded", function () {
     const editForm = document.getElementById('editProjectForm');
+    if (!editForm) {
+        return;
+    }
     const projectId = editForm.dataset.projectId;
     editForm.addEventListener('submit', async function(e) {
         e.preventDefault();

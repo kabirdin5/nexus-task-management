@@ -7,8 +7,8 @@ services:
       - "5000"
     environment:
       - FLASK_ENV=development
-      - DATABASE_URL=postgresql://postgres:secretdbpass321@db:5432/nexus-db #local db
-      - SECRET_KEY=3ebbd4b38e44d5c5cc109292c680d0d5acfba75e19bf47325343f10b5e4b9d4c
+      #- DATABASE_URL=postgresql://postgres:secretdbpass321@db:5432/nexus-db #local db
+      #- SECRET_KEY=3ebbd4b38e44d5c5cc109292c680d0d5acfba75e19bf47325343f10b5e4b9d4c
     command: python3 /app/server/app.py
     depends_on:
       - db 

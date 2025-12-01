@@ -18,12 +18,4 @@ if (page.includes("/auth/login")) {
   import("./auth/login.js");
 } else if (page.includes("/auth/register")) {
   import("./auth/register.js");
-} else if (page.includes("/projects-page")) {
-  import("./projects.js");
-} else if (page.includes("/projects/create")) {
-  import("./projects/create.js");
-} else if (/^\/projects\/\d+$/.test(page)) {
-  import("./tasks.js");
-} else if (page.includes("/tasks/create")) {
-  import("./tasks/create.js");
 }
