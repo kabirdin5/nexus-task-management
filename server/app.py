@@ -1,7 +1,7 @@
 from flask import Flask, render_template, redirect
 from flask_login import LoginManager, current_user
 import os
-from models import db, User, Task, Project
+from models import db, User
 import time
 import secrets
 import logging
