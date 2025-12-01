@@ -2,6 +2,7 @@ from flask import Blueprint, request, jsonify, render_template, redirect
 from flask_login import login_user, logout_user, login_required, current_user
 from models import db, User
 import logging
+from werkzeug.security import generate_password_hash, check_password_hash
 
 auth_bp = Blueprint("auth", __name__)
 logger = logging.getLogger("auth")
@@ -27,8 +28,10 @@ def register():
         f"email: {data.get('email')}"
     )
 
+    hashed_password = generate_password_hash(data["password"])
+
     new_user = User(
-        username=data["username"], email=data["email"], password=data["password"]
+        username=data["username"], email=data["email"], password=hashed_password
     )
 
     db.session.add(new_user)
@@ -48,7 +51,7 @@ def login():
     logger.info(f"Login attempt for username: {data.get('username')}")
     user = User.query.filter_by(username=data["username"]).first()
 
-    if user and user.password == data["password"]:
+    if user and check_password_hash(user.password, data["password"]):
         login_user(user)
         logger.info(
             f"User logged in successfully - ID: {user.id}, "
