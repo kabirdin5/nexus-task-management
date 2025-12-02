@@ -157,5 +157,5 @@ jobs:
       run: |
         curl -X POST "${{ secrets.AZURE_WEBHOOK_URL }}" \
           -H "Content-Type: application/json" \
-          -d '{}'
+          -d '{"tag": "${{ github.sha }}"}'
 
