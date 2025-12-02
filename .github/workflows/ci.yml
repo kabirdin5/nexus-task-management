@@ -124,3 +124,18 @@ jobs:
         timeout 30s docker-compose up --build -d || true
         docker-compose ps
         docker-compose down
+    
+  continuous-deployment:
+    runs-on: ubuntu-latest
+    needs: [lint-and-test, docker-build, frontend-checks, integration-test]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Deploy to Azure Web App
+      uses: azure/webapps-deploy@v2
+      with:
+        app-name: 'kabirdin-nexus-app-3713' 
+        publish-profile: ${{ secrets.WEB_APP_PUBLISH_PROFILE }}
