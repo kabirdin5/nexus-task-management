@@ -153,4 +153,9 @@ jobs:
         tags: |
           c3017895nexus.azurecr.io/nexus-app:latest
           c3017895nexus.azurecr.io/nexus-app:${{ github.sha }}
+    - name: Trigger Azure Web App webhook
+      run: |
+        curl -X POST "${{ secrets.AZURE_WEBHOOK_URL }}" \
+          -H "Content-Type: application/json" \
+          -d '{}'
 
