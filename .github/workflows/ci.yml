@@ -133,9 +133,14 @@ jobs:
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
+
+    - name: Log in to Azure
+      uses: azure/login@v1
+      with:
+        creds: ${{ secrets.WEB_APP_CREDENTIALS }}
     
-    - name: Deploy to Azure Web App
+    - name: Deploy to Web App through Docker
       uses: azure/webapps-deploy@v2
       with:
-        app-name: 'kabirdin-nexus-app-3713' 
-        publish-profile: ${{ secrets.WEB_APP_PUBLISH_PROFILE }}
+        app-name: 'kabirdin-nexus-app-3713'
+        startup-command: 'python3 /app/server/app.py'
