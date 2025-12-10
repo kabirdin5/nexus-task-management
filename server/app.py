@@ -26,7 +26,7 @@ template_dir = os.path.join(project_root, "frontend", "templates")
 
 app = Flask(__name__, template_folder=template_dir, static_folder=static_dir)
 
-# SECRET_KEY from azure environment variables for sessions, 
+# SECRET_KEY from azure environment variables for sessions,
 # fallback to random for local development
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", secrets.token_hex(16))
 # DATABASE_URL from azure environment variables for database connection,
