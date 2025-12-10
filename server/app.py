@@ -10,12 +10,15 @@ from projects.routes import projects_bp
 from tasks.routes import tasks_bp
 from sqlalchemy import inspect
 
+# Set up logging to stdout so it shows up in Azure Log Stream
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
     handlers=[logging.StreamHandler()],
 )
 
+# Flask needs to know where templates and static files are
+# Since we're running from /app/server but frontend files are in /app/frontend
 base_dir = os.path.dirname(os.path.abspath(__file__))
 project_root = os.path.dirname(base_dir)
 static_dir = os.path.join(project_root, "frontend", "static")
@@ -23,18 +26,24 @@ template_dir = os.path.join(project_root, "frontend", "templates")
 
 app = Flask(__name__, template_folder=template_dir, static_folder=static_dir)
 
+# SECRET_KEY from azure environment variables for sessions, 
+# fallback to random for local development
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", secrets.token_hex(16))
+# DATABASE_URL from azure environment variables for database connection,
+# fallback to sqlite for local development or pipelining
 app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get(
     "DATABASE_URL", "sqlite:///test.db"
 )
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
+# Register blueprints for different parts of the app
 app.register_blueprint(auth_bp, url_prefix="/auth")
 app.register_blueprint(projects_bp)
 app.register_blueprint(tasks_bp)
 
 db.init_app(app)
 
+# Flask-Login setup - handles user sessions
 login_manager = LoginManager()
 login_manager.init_app(app)
 login_manager.login_view = "auth.login_page"
@@ -56,6 +65,7 @@ def load_user(user_id):
 
 @app.route("/")
 def home():
+    # If user is already logged in, skip home page and go straight to projects
     if current_user.is_authenticated:
         logger.info(f"Authenticated user {current_user.id} redirected to projects page")
         return redirect("/projects-page")
@@ -65,6 +75,7 @@ def home():
 
 @app.route("/health")
 def health():
+    # Check if database connection is successful (for development purposes)
     try:
         db.engine.connect()
         logger.info("Health check passed - database connection successful")
@@ -77,7 +88,10 @@ def health():
 if __name__ == "__main__":
     logger.info("Application starting up")
     with app.app_context():
+        # Give DB a moment to be ready (especially in Docker)
         time.sleep(3)
+
+        # Check if tables exist before creating to avoid creating duplicate tables
         inspector = inspect(db.engine)
         existing_tables = inspector.get_table_names()
         if not existing_tables:
