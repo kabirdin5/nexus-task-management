@@ -26,14 +26,16 @@ template_dir = os.path.join(project_root, "frontend", "templates")
 
 app = Flask(__name__, template_folder=template_dir, static_folder=static_dir)
 
-# SECRET_KEY from azure environment variables for sessions,
-# fallback to random for local development
+# SECRET_KEY from azure environment variables or local development environment variable
+# azure is prioritised over local development if environment variables is found
+# fallback to random if neither are found
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", secrets.token_hex(16))
 # DATABASE_URL from azure environment variables for database connection,
-# fallback to sqlite for local development or pipelining
-app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get(
-    "DATABASE_URL", "sqlite:///test.db"
+# fallback to DEV_DATABASE_URL for local development, or sqlite for pipelining
+database_url = os.environ.get("DATABASE_URL") or os.environ.get(
+    "DEV_DATABASE_URL", "sqlite:///test.db"
 )
+app.config["SQLALCHEMY_DATABASE_URI"] = database_url
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 # Register blueprints for different parts of the app
@@ -76,6 +78,7 @@ def home():
 @app.route("/health")
 def health():
     # Check if database connection is successful (for development purposes)
+    # Also used in CI pipeline
     try:
         db.engine.connect()
         logger.info("Health check passed - database connection successful")
