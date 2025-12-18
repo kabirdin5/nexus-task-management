@@ -24,7 +24,7 @@ jobs:
       - name: Log in to container registry
         uses: docker/login-action@v2
         with:
-          registry: docker.io/
+          registry: docker.io
           username: ${{ secrets.AZUREAPPSERVICE_CONTAINERUSERNAME_48661E0D7466493A817E4BAAD6E36B59 }}
           password: ${{ secrets.AZUREAPPSERVICE_CONTAINERPASSWORD_D47A630C5AFA478C9453ECF964227D8A }}
 
@@ -32,6 +32,7 @@ jobs:
         uses: docker/build-push-action@v3
         with:
           context: .
+          file: ./Dockerfile
           push: true
           tags: "docker.io/${{ secrets.AZUREAPPSERVICE_CONTAINERUSERNAME_48661E0D7466493A817E4BAAD6E36B59 }}/nexus-app:${{ github.sha }}"
 
@@ -47,5 +48,5 @@ jobs:
         with:
           app-name: "kabirdin-nexus-app-3713"
           slot-name: "Production"
-          images: "docker.io/${{ secrets.AZUREAPPSERVICE_CONTAINERUSERNAME_48661E0D7466493A817E4BAAD6E36B59 }}/kabirdin/nexus-app:${{ github.sha }}"
+          images: "docker.io/${{ secrets.AZUREAPPSERVICE_CONTAINERUSERNAME_48661E0D7466493A817E4BAAD6E36B59 }}/nexus-app:${{ github.sha }}"
           publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_48F231A530EC46E3A772B488A966A144 }}
