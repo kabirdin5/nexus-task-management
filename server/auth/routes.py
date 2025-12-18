@@ -3,8 +3,6 @@ from flask_login import login_user, logout_user, login_required, current_user
 from models import db, User
 import logging
 from werkzeug.security import generate_password_hash, check_password_hash
-from werkzeug.exceptions import BadRequest, Conflict
-from sqlalchemy.exc import IntegrityError
 
 # Blueprint for authentication routes
 auth_bp = Blueprint("auth", __name__)
@@ -38,12 +36,16 @@ def register():
 
     existing_username = User.query.filter_by(username=data["username"]).first()
     if existing_username:
-        logger.warning(f"Registration failed - username already exists: {data.get('username')}")
-        return jsonify({"error": "Username already exists"}), 400    
+        logger.warning(
+            f"Registration failed - username already exists: {data.get('username')}"
+        )
+        return jsonify({"error": "Username already exists"}), 400
 
     existing_email = User.query.filter_by(email=data["email"]).first()
     if existing_email:
-        logger.warning(f"Registration failed - email already exists: {data.get('email')}")
+        logger.warning(
+            f"Registration failed - email already exists: {data.get('email')}"
+        )
         return jsonify({"error": "Email already exists"}), 400
 
     # Hash password before storing in database
@@ -65,7 +67,6 @@ def register():
     )
     # Return success message
     return jsonify({"message": "Registered successfully"})
-
 
 
 @auth_bp.route("/login", methods=["POST"])
