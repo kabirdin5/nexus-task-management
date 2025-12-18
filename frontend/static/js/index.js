@@ -17,6 +17,7 @@ function escapeHtml(text) {
 }
 
 // Make escapeHtml available globally
+window.showMessage = showMessage;
 window.escapeHtml = escapeHtml;
 
 // Get current page path
