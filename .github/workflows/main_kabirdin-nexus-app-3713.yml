@@ -33,21 +33,19 @@ jobs:
         with:
           context: .
           push: true
-          tags: docker.io/${{ secrets.AZUREAPPSERVICE_CONTAINERUSERNAME_48661E0D7466493A817E4BAAD6E36B59 }}/kabirdin/nexus-app:${{ github.sha }}
-          file: ./Dockerfile
+          tags: "docker.io/${{ secrets.AZUREAPPSERVICE_CONTAINERUSERNAME_48661E0D7466493A817E4BAAD6E36B59 }}/nexus-app:${{ github.sha }}"
 
   deploy:
     runs-on: ubuntu-latest
-    
+
     needs: build
-    
+
     steps:
-      
       - name: Deploy to Azure Web App
         id: deploy-to-webapp
         uses: azure/webapps-deploy@v2
         with:
-          app-name: 'kabirdin-nexus-app-3713'
-          slot-name: 'Production'
-          images: 'docker.io/${{ secrets.AZUREAPPSERVICE_CONTAINERUSERNAME_48661E0D7466493A817E4BAAD6E36B59 }}/kabirdin/nexus-app:${{ github.sha }}'
+          app-name: "kabirdin-nexus-app-3713"
+          slot-name: "Production"
+          images: "docker.io/${{ secrets.AZUREAPPSERVICE_CONTAINERUSERNAME_48661E0D7466493A817E4BAAD6E36B59 }}/kabirdin/nexus-app:${{ github.sha }}"
           publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_48F231A530EC46E3A772B488A966A144 }}
