@@ -1,4 +1,4 @@
-# Nexus (CSC3131 DEVOPS)
+# Nexus (DEVOPS)
 
 Nexus is a three-tier web application built with Flask, PostgreSQL, and Docker, implementing DevOps principles including CI/CD, Maintainability, Scalability, Observability, and Security.
 
